@@ -16,6 +16,7 @@ All custom AI assistant skills are organized under the `skills/` directory:
 | [**AGENTS.md Chinese Rules**](./skills/agents-global-rules/SKILL.md) | Enforces development standards in Chinese (thinking before coding, simplicity first, surgical changes, goal-driven execution). | [Agent Definition](./skills/agents-global-rules/agents/openai.yaml) |
 | [**Code Preferences**](./skills/code-preferences/SKILL.md) | Applies personal coding, refactoring, and review preferences through 30 separate rules with positive and negative examples. | [Rules](./skills/code-preferences/rules/) |
 | [**PD Frontend CR**](./skills/pd-frontend-cr/SKILL.md) | Applies frontend implementation and review conventions for React, state ownership, async flows, and styles. | [Examples](./skills/pd-frontend-cr/references/examples.md) |
+| [**Goal Orchestrator**](./skills/goal-orchestrator/SKILL.md) | Turns large goals into PRDs or goal briefs, business milestones, delegated tasks, acceptance checks, and resumable execution. | [Project Templates](./skills/goal-orchestrator/references/project-templates.md) |
 
 `pd-frontend-cr` reuses rules from `code-preferences`. Keep both skill folders in the same parent directory when installing or copying them. Examples use generic entities and illustrative module paths.
 
@@ -69,7 +70,8 @@ codex-agents-md-template/
     ├── feedback-to-agents-md/
     ├── agents-global-rules/
     ├── code-preferences/
-    └── pd-frontend-cr/
+    ├── pd-frontend-cr/
+    └── goal-orchestrator/
 ```
 
 *Created and maintained by Antigravity.*
