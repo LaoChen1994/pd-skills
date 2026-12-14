@@ -11,11 +11,12 @@ All custom AI assistant skills are organized under the `skills/` directory:
 | Skill Name | Agent Capability | Reference Assets |
 | :--- | :--- | :--- |
 | [**Create Monorepo Package**](./skills/create-monorepo-package/SKILL.md) | Scaffolds new packages into the monorepo, handles Rollup/TS config, and registers exports in root. | [Template](./skills/create-monorepo-package/references/package.json.tmpl), [Script](./skills/create-monorepo-package/references/init-package.sh) |
-| [**Use AGENTS.md Rules**](./skills/use-agent-md/SKILL.md) | Enforces project rule reading via `AGENTS.md` (set as the global `contextFileName`) and handles `AGENT.override.md` logic. | [Agent Definition](./skills/use-agent-md/agents/openai.yaml) |
+| [**Use AGENTS.md Rules**](./skills/use-agent-md/SKILL.md) | Checks which AGENTS.md or AGENTS.override.md applies in a project directory. | [Agent Definition](./skills/use-agent-md/agents/openai.yaml) |
 | [**Feedback to AGENTS.md**](./skills/feedback-to-agents-md/SKILL.md) | Captures user corrections/criticism, summarizes reusable lessons, and persists rules to `AGENTS.md` after approval. | [Agent Definition](./skills/feedback-to-agents-md/agents/openai.yaml) |
-| [**AGENTS.md Chinese Rules**](./skills/agents-global-rules/SKILL.md) | Enforces development standards in Chinese (thinking before coding, simplicity first, surgical changes, goal-driven execution). | [Agent Definition](./skills/agents-global-rules/agents/openai.yaml) |
-| [**Code Preferences**](./skills/code-preferences/SKILL.md) | Applies personal coding, refactoring, and review preferences through 30 separate rules with positive and negative examples. | [Rules](./skills/code-preferences/rules/) |
+| [**AGENTS.md Chinese Rules**](./skills/agents-global-rules/SKILL.md) | Compares the global template with local instructions. Keep the repository layout for this skill. | [Agent Definition](./skills/agents-global-rules/agents/openai.yaml) |
+| [**Code Preferences**](./skills/code-preferences/SKILL.md) | Applies personal coding, refactoring, and review preferences through 32 on-demand rules with positive and negative examples. | [Rules](./skills/code-preferences/rules/) |
 | [**PD Frontend CR**](./skills/pd-frontend-cr/SKILL.md) | Applies frontend implementation and review conventions for React, state ownership, async flows, and styles. | [Examples](./skills/pd-frontend-cr/references/examples.md) |
+| [**Goal Orchestrator**](./skills/goal-orchestrator/SKILL.md) | Plans multi-stage work, tracks dependencies, and verifies deliverables. | [Templates](./skills/goal-orchestrator/references/project-templates.md), [Delivery](./skills/goal-orchestrator/references/delivery.md) |
 
 `pd-frontend-cr` reuses rules from `code-preferences`. Keep both skill folders in the same parent directory when installing or copying them. Examples use generic entities and illustrative module paths.
 
@@ -28,13 +29,15 @@ Codex reads the `AGENTS.md` file in your workspace to load project-specific rule
 ### 1. Current Project Rules (Baseline Rules)
 If you want to apply these global development rules (Think Before Coding, Simplicity First, Surgical Changes) to a specific repository, copy the root `AGENTS.md` into that project's root folder:
 ```bash
-cp AGENTS.md /path/to/your-project/AGENTS.md
+cp -n AGENTS.md /path/to/your-project/AGENTS.md
 ```
 
 ### 2. Global Preferences (System-wide Rules)
 To load these preferences globally across all your coding sessions, copy the global rules into your agent's system-wide preference directory (e.g. `~/.codex/`):
 ```bash
-cp AGENTS.md ~/.codex/AGENTS.md
+mkdir -p ~/.codex
+# For an existing file, compare and merge local permissions and network settings.
+cp -n AGENTS.md ~/.codex/AGENTS.md
 ```
 
 ### 3. Domain-Specific Overrides (Scenario Templates)
@@ -46,7 +49,7 @@ If your repository focus is dedicated to a specific stack, combine or overwrite 
 
 Example for a Next.js web application:
 ```bash
-cp examples/frontend/AGENTS.md /path/to/your-nextjs-app/AGENTS.md
+cp -n examples/frontend/AGENTS.md /path/to/your-nextjs-app/AGENTS.md
 ```
 
 ---
@@ -69,7 +72,8 @@ codex-agents-md-template/
     ├── feedback-to-agents-md/
     ├── agents-global-rules/
     ├── code-preferences/
-    └── pd-frontend-cr/
+    ├── pd-frontend-cr/
+    └── goal-orchestrator/
 ```
 
 *Created and maintained by Antigravity.*

@@ -1,25 +1,10 @@
 ---
 name: use-agent-md
-description: Prioritize reading AGENTS.md and applying AGENT.override.md rules according to the agents.md specification.
+description: 在排查 Codex 项目规则来源、作用目录或 AGENTS.override.md 覆盖关系时使用。
 ---
 
-# Use AGENTS.md Rules
+# 项目指令检查
 
-This skill enforces the usage of project-specific agent rules following the [agents.md specification](https://agents.md/).
+核对目标目录实际加载的全局规则和项目指令。沿项目根目录到当前工作目录检查适用范围，已有上下文足够时无需重复读取。
 
-## Discovery and Reading Instructions
-
-Before executing development tasks, making architectural decisions, or writing code in a project, you MUST look for the presence of these configuration files in the project's root directory:
-
-1. **`AGENTS.md`**: The primary file containing rules, conventions, and context for the AI agent in this project. This file is typically automatically loaded via the global `contextFileName` setting.
-2. **`AGENT.override.md`**: An optional file containing environment-specific, user-specific, or temporary rule overrides.
-
-When these files are present, you must read their contents before proceeding.
-
-## Override and Application Logic
-
-- **Baseline Rules**: Apply all rules, conventions, and context specified in `AGENTS.md` as your baseline behavior for the project.
-- **Override Rules**: If `AGENT.override.md` is present, its rules **MUST OVERRIDE** any conflicting instructions found in `AGENTS.md`. 
-- **Combination**: You should conceptually merge the two files, treating `AGENT.override.md` as the higher priority context. Any additions or modifications in the override file take strict precedence over the baseline rules.
-
-Always adhere to the combined instructions strictly during all interactions within the project environment.
+同一目录优先采用非空的 `AGENTS.override.md`，否则采用 `AGENTS.md`。更深目录的约定在其范围内优先。列出冲突来源和采用的规则，保留系统、安全及权限边界。用户当前明确指令优先于本 Skill 的默认流程。

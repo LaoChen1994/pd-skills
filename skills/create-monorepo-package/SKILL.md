@@ -36,11 +36,11 @@ create-monorepo-package/
 When creating a new package, use the following resources located in the `references/` directory:
 
 - **Templates**:
-  - [package.json.tmpl](file:///Users/pidan/Work/Learn/skills/create-monorepo-package/references/package.json.tmpl)
-  - [rollup.config.ts.tmpl](file:///Users/pidan/Work/Learn/skills/create-monorepo-package/references/rollup.config.ts.tmpl)
-  - [tsconfig.json.tmpl](file:///Users/pidan/Work/Learn/skills/create-monorepo-package/references/tsconfig.json.tmpl)
-- **Reference Example**: [standard-package/](file:///Users/pidan/Work/Learn/skills/create-monorepo-package/references/standard-package/)
-- **Automation Script**: [init-package.sh](file:///Users/pidan/Work/Learn/skills/create-monorepo-package/references/init-package.sh)
+  - [package.json.tmpl](references/package.json.tmpl)
+  - [rollup.config.ts.tmpl](references/rollup.config.ts.tmpl)
+  - [tsconfig.json.tmpl](references/tsconfig.json.tmpl)
+- **Reference Example**: [standard-package/](references/standard-package/)
+- **Automation Script**: [init-package.sh](references/init-package.sh)
 
 ## 4. Root Setup Checklist
 

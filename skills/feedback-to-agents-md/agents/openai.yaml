@@ -13,7 +13,7 @@ authors:
   - Antigravity
 repository:
   type: git
-  url: /Users/pidan/Work/Learn/skills/skills/feedback-to-agents-md
+  url: https://github.com/LaoChen1994/pd-skills
 keywords:
   - agents.md
   - feedback

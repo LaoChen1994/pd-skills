@@ -9,7 +9,7 @@ authors:
   - Antigravity
 repository:
   type: git
-  url: /Users/pidan/Work/Learn/skills/skills/create-monorepo-package
+  url: https://github.com/LaoChen1994/pd-skills
 keywords:
   - monorepo
   - pnpm

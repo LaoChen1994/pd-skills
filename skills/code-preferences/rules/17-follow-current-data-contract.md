@@ -1,6 +1,6 @@
 # 以当前数据契约实现分支
 
-规则描述：以实际仍支持的数据字段和场景为准；本次修改涉及的无用分支和字段应删除，不保留无需求依据的兼容兜底。查询必须使用明确约定的键值，不自行补尾斜杠等变体、扩大匹配范围，或增加无需求依据的内容类型白名单。必要的权限、公开范围与其他访问限制必须按现有契约保留。
+规则描述：以实际仍支持的数据字段和场景为准；本次修改涉及的无用分支和字段应删除，不保留无需求依据的兼容兜底。查询必须使用明确约定的键值，不自行补尾斜杠等变体、扩大匹配范围，或增加无需求依据的内容类型白名单。必要的权限、公开范围与其他访问限制必须按现有契约保留。部署协议、会话 Cookie 名称和作用域也按已明确支持的部署契约实现；当前范围固定时，不臆造按 HTTP/HTTPS 切换 Cookie 名称等兼容分支。真实支持多个协议或环境时仍沿用其既有策略，不因此削弱 Cookie 安全属性或删除会话、身份、防重放等必要检查。
 
 按接口对空结果的实际约定先判断并提前返回：无记录返回 null/undefined 时用 `if (!page)`，列表保证为数组时用 `if (!items.length)`。空分支必须返回调用方约定的值，例如工具约定的“未找到相关内容。”文本；不能用裸 `return` 将应有结果变成 undefined。Controller 已通过框架写入约定响应后再 return，仍属于按契约返回。
 
@@ -133,4 +133,19 @@ if (!enabled) {
     throw new ForbiddenError('报告功能未启用');
 }
 return generateReport({ userId: user.id, prompt });
+```
+
+以下示例中，接口只部署在已约定的 HTTPS 环境，已有会话模块提供 SESSION_COOKIE_NAME，options 是既定 Cookie 选项。
+
+不好的写法：没有 HTTP 部署需求，仍新增另一套会话 Cookie 名称。
+
+```ts
+const cookieName = ctx.protocol === 'https' ? '__Secure-session' : 'session';
+ctx.cookies.set(cookieName, ticket, options);
+```
+
+喜欢的写法：直接复用该部署契约下已有的会话名称与选项。
+
+```ts
+ctx.cookies.set(SESSION_COOKIE_NAME, ticket, options);
 ```
