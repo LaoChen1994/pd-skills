@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+- Consolidate the Chinese global instructions and document local overrides.
+- Route coding and frontend checks by task across 32 rules.
+- Add goal planning, delegation, recovery and delivery templates.
+- Use portable paths for skill resources.
+
 ## [1.0.0] - 2026-06-11
 
 ### Added
